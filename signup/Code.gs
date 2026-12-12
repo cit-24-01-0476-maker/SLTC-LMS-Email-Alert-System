@@ -1,7 +1,7 @@
 /* Separate PUBLIC signup project. Never put your LMS token or old monitor here. */
 const SA_HEADERS_ = ['id','email','status','verifyHash','verifyExpires','createdAt','confirmedAt','lastRequest','requestDay','requestCount','unsubscribeNonce','consentVersion'];
 const SA_CONSENT_ = 'shared-monitor-2026-10-v1';
-const SA_PAGES_URL_ = 'https://cit-24-01-0476-maker.github.io/SLTC-LMS-Email-Alert-System/';
+const SA_PAGES_URL_ = 'https://lms.alert.oshadha.men/';
 const SA_PAGES_ORIGIN_ = 'https://cit-24-01-0476-maker.github.io';
 const SA_ALLOWED_ORIGINS_ = [SA_PAGES_ORIGIN_, 'https://sltc-lms-email-alert-system.vercel.app', 'https://lms.alert.oshadha.men'];
 

@@ -3,7 +3,7 @@
  * Never deploy that private monitor as a public web app.
  */
 const SB_HEADERS_=['jobId','createdAt','subject','body','htmlBody','subscriberIds','cursor','status','lastAttempt','failures'];
-const SB_PAGES_URL_='https://cit-24-01-0476-maker.github.io/SLTC-LMS-Email-Alert-System/';
+const SB_PAGES_URL_='https://lms.alert.oshadha.men/';
 
 // Run once from the editor after adding the properties described in README.
 function setupSubscriberBridge_(){
