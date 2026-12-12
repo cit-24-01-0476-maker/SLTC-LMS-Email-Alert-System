@@ -1,7 +1,7 @@
 /* GitHub Pages UI. Google handles mail, consent records and verification. */
 (() => {
   'use strict';
-  const BACKEND='https://script.google.com/macros/s/AKfycbyZaJHwT6kUOyJO0_e7n5_UDY5yw85-0HlzoO7duriqKBAbkc3HMRQCOmqhOHnPIN0h/exec';
+  const BACKEND='https://script.google.com/macros/s/AKfycbyHdJ5Fb83oRDvZsI4301CM9ei-8Rc6oF3roke3k3UP3MXzf5pe4ImLbjjKQwSISA5WXg/exec';
   const SITE_ORIGINS=['https://cit-24-01-0476-maker.github.io','https://sltc-lms-email-alert-system.vercel.app'];
   const $=id=>document.getElementById(id);
   const params=new URLSearchParams(location.hash ? location.hash.slice(1) : location.search);
