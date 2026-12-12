@@ -13,3 +13,33 @@ button{background:#1f6f99;border-color:#1f6f99;color:#fff}button:hover{backgroun
 .notice{background:#11202a;border-color:#1e3442}.notice.error{background:#2a1513;border-color:#4a2420;color:#f0a39a}
 .success{color:#7fd6ab;background:#10261c}.warning{color:#e8c56d;background:#2a2410}.danger{color:#f0a39a;background:#2a1513}.muted-badge{color:#a3b3bc;background:#1a222a}
 th{background:#151c22;color:#9aaab3}td,.health-list>div{border-color:#1f2830}
+/* Premium effects */
+body{background:radial-gradient(900px 520px at 85% -10%,#1f6f9933,transparent 60%),radial-gradient(700px 480px at -10% 30%,#d6b36b1f,transparent 60%),radial-gradient(800px 600px at 50% 120%,#3b2a7a26,transparent 60%),var(--paper);background-attachment:fixed;min-height:100vh}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+.site-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);background:#0a0d10b3;max-width:none;padding-left:max(40px,calc((100% - 1160px)/2));padding-right:max(40px,calc((100% - 1160px)/2))}
+.brand img{box-shadow:0 0 0 2px #d6b36b55,0 0 24px #d6b36b33;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.brand:hover img{transform:rotate(-8deg) scale(1.06)}
+nav a{position:relative;transition:color .2s}nav a:not(.nav-admin):after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:linear-gradient(90deg,#6cb4d9,#d6b36b);transform:scaleX(0);transform-origin:left;transition:transform .3s}nav a:hover:after{transform:scaleX(1)}
+nav .nav-admin{transition:border-color .2s,box-shadow .2s}nav .nav-admin:hover{border-color:#d6b36b;box-shadow:0 0 18px #d6b36b33}
+h1 em{background:linear-gradient(100deg,#8cc6e4 0%,#d6b36b 45%,#8cc6e4 90%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+@keyframes sheen{to{background-position:220% center}}
+.eyebrow{text-shadow:0 0 18px #d6b36b55}
+.card{background:linear-gradient(180deg,#151b21ee,#0f1418ee);border-color:#2a3640;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s}
+.signup-card{box-shadow:0 30px 80px #0009,0 0 0 1px #ffffff08 inset}.signup-card:hover{transform:translateY(-4px);border-color:#3a4a57;box-shadow:0 40px 90px #000a,0 0 60px #1f6f9926}
+.signup-card:before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,#6cb4d9 80%,#d6b36b 90%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none;opacity:.7}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes spin{to{--a:360deg}}
+.card-topline{background:linear-gradient(90deg,#1f6f99,#6cb4d9,#d6b36b,#1f6f99);background-size:300% 100%;animation:flow 6s linear infinite}@keyframes flow{to{background-position:300% 0}}
+input,textarea{transition:border-color .2s,box-shadow .2s}input:focus,textarea:focus{outline:none;border-color:#6cb4d9;box-shadow:0 0 0 4px #6cb4d922}
+button{position:relative;overflow:hidden;background:linear-gradient(135deg,#1f6f99,#2a8cbf);border:0;box-shadow:0 8px 24px #1f6f9944;transition:transform .2s,box-shadow .2s,filter .2s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 32px #1f6f9966;filter:brightness(1.08)}button:active:not(:disabled){transform:translateY(0)}
+button:after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff40,transparent);transform:skewX(-20deg);animation:shine 3.5s ease-in-out infinite}@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+button:disabled:after{display:none}.secondary,.nav-button{box-shadow:none;background:transparent;border:1px solid #2c3843}.secondary:after,.nav-button:after{display:none}
+.steps li{padding:10px;border-radius:12px;transition:background .3s,transform .3s}.steps li:hover{background:#ffffff06;transform:translateX(6px)}
+.steps li>span{background:#0d1216;box-shadow:0 0 0 4px #d6b36b10;transition:box-shadow .3s}.steps li:hover>span{box-shadow:0 0 0 4px #d6b36b30,0 0 20px #d6b36b40}
+.scope-note{background:linear-gradient(90deg,#d6b36b14,#11181e 40%);transition:transform .3s}.scope-note:hover{transform:translateX(4px)}
+.trust-row span{padding:6px 12px;border:1px solid #2a3640;border-radius:99px;background:#ffffff05}
+.hero>*,.signup-card,.site-header,.site-footer{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}.hero>*:nth-child(4){animation-delay:.24s}.hero>*:nth-child(5){animation-delay:.32s}.hero>*:nth-child(6){animation-delay:.4s}.signup-card{animation-delay:.2s}.site-footer{animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.stat{transition:transform .3s,border-color .3s}.stat:hover{transform:translateY(-3px);border-color:#3a4a57}
+::selection{background:#d6b36b55;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
