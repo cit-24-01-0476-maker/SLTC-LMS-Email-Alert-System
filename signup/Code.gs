@@ -49,10 +49,38 @@ function requestSignup(input) {
       const url = SA_PAGES_URL_+'#action=confirm&id='+id+'&token='+token;
       MailApp.sendEmail({to:email,subject:'Confirm your SLTC LMS Alerts signup',name:'SLTC LMS Alerts',
         body:'You requested shared course calendar alerts. Open this link, then press Confirm subscription:\n'+url+'\nExpires in 30 minutes. If you did not request this, ignore it; you are not subscribed.',
-        htmlBody:'<div style="font-family:Arial;max-width:560px;padding:28px;background:#f3f6fb;color:#14243b"><h1>One last step.</h1><p>Receive calendar alerts from the shared SLTC LMS monitor. These are not your personalised courses.</p><p><a href="'+saEscape_(url)+'" style="display:inline-block;background:#2158d6;color:white;padding:14px 22px;border-radius:8px">Review &amp; confirm</a></p><p>Expires in 30 minutes. Only press Confirm subscription if you requested this. Otherwise ignore this email; no subscription is active.</p></div>'});
+        htmlBody:saConfirmHtml_(url)});
       return generic;
     });
   } catch (_) { return {ok:false,message:'Unable to process this now. Please try again later or contact the organiser.'}; }
+}
+
+// Premium dark confirmation email. Inline styles only for email clients.
+function saConfirmHtml_(url){
+  const u=saEscape_(url),G='#D6B36B',N='#073D58';
+  return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"></head>'+
+  '<body style="margin:0;padding:0;background:#05080B;">'+
+  '<div style="display:none;max-height:0;overflow:hidden;opacity:0;">One click to start receiving shared SLTC LMS calendar alerts.</div>'+
+  '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#05080B" style="background:#05080B;font-family:\'Segoe UI\',Helvetica,Arial,sans-serif;"><tr><td align="center" style="padding:28px 12px;">'+
+  '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#0B1117;border:1px solid #1C2832;border-radius:20px;overflow:hidden;">'+
+  '<tr><td style="height:4px;line-height:4px;font-size:0;background:'+G+';background-image:linear-gradient(90deg,'+N+',#2A8CBF,'+G+');">&nbsp;</td></tr>'+
+  '<tr><td align="center" style="padding:40px 32px 10px;background:'+N+';background-image:radial-gradient(circle at 50% 0%,rgba(214,179,107,.30),transparent 60%),linear-gradient(180deg,'+N+',#0B1117);">'+
+  '<div style="width:68px;height:68px;line-height:68px;border-radius:50%;border:2px solid '+G+';color:'+G+';font-size:30px;text-align:center;">&#9993;</div>'+
+  '<div style="padding-top:18px;font-size:11px;letter-spacing:2.4px;color:'+G+';font-weight:bold;">SLTC LMS ALERTS</div>'+
+  '<div style="padding-top:12px;font-size:30px;line-height:36px;font-weight:bold;color:#FFFFFF;letter-spacing:-.5px;">One last step.</div>'+
+  '<div style="padding-top:12px;font-size:15px;line-height:24px;color:#C9D9E3;">Confirm your university email to start receiving<br>shared LMS calendar alerts.</div></td></tr>'+
+  '<tr><td align="center" style="padding:28px 32px 8px;"><a href="'+u+'" style="display:inline-block;background:'+G+';color:'+N+';font-size:15px;font-weight:bold;text-decoration:none;padding:16px 34px;border-radius:12px;">Confirm my subscription &rarr;</a>'+
+  '<div style="padding-top:14px;font-size:12px;color:#7F93A3;">&#9201; This link expires in <strong style="color:#D7E3EA;">30 minutes</strong> and works once.</div></td></tr>'+
+  '<tr><td style="padding:24px 32px 8px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0F171E;border:1px solid #1E2C37;border-radius:14px;">'+
+  '<tr><td style="padding:18px 20px 6px;font-size:11px;letter-spacing:1.4px;color:'+G+';font-weight:bold;">WHAT YOU WILL GET</td></tr>'+
+  '<tr><td style="padding:6px 20px;font-size:13px;line-height:20px;color:#AFC0CC;"><span style="color:#4FD1A1;">&#10003;</span>&nbsp; New assignments and events from the shared calendar</td></tr>'+
+  '<tr><td style="padding:6px 20px;font-size:13px;line-height:20px;color:#AFC0CC;"><span style="color:#4FD1A1;">&#10003;</span>&nbsp; Alerts when a deadline changes</td></tr>'+
+  '<tr><td style="padding:6px 20px 18px;font-size:13px;line-height:20px;color:#AFC0CC;"><span style="color:#4FD1A1;">&#10003;</span>&nbsp; One-click unsubscribe in every email</td></tr></table></td></tr>'+
+  '<tr><td style="padding:16px 32px 8px;font-size:12px;line-height:19px;color:#7F93A3;">Alerts come from a shared monitor, not your personalised LMS courses. If you did not request this, ignore this email &mdash; no subscription is active.</td></tr>'+
+  '<tr><td style="padding:8px 32px 0;font-size:11px;line-height:17px;color:#5E7282;word-break:break-all;">Button not working? Open: <a href="'+u+'" style="color:#8CC6E4;">'+u+'</a></td></tr>'+
+  '<tr><td align="center" style="padding:26px 22px 28px;border-top:1px solid #1C2832;margin-top:20px;"><div style="font-size:13px;font-weight:bold;color:'+G+';">SLTC LMS Alerts</div>'+
+  '<div style="padding-top:6px;font-size:11px;line-height:17px;color:#6F8494;">Unofficial student community service &middot; not a university announcement.</div></td></tr>'+
+  '</table></td></tr></table></body></html>';
 }
 
 function confirmSubscription(id, token) {

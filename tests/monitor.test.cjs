@@ -33,9 +33,10 @@ function calendar(...events){return 'BEGIN:VCALENDAR\r\n'+events.join('\r\n')+'\
 let checks=0;function check(name,f){f();checks++;console.log('PASS',name);}
 if(require.main===module){
 const {ctx,state,props,sheets}=fixture();
-check('Original v2.0 navy/gold template output is preserved exactly',()=>{
+check('Premium navy/gold template keeps brand, logo, badge, escaping and safe link',()=>{
   const html=ctx.buildEmailHtml([{status:'UPDATED',title:'Sample & <assignment>',when:'Thu, 29 Oct 2026 at 03:30 PM (Sri Lanka Time)',description:'Shared course notice',url:'https://lms.sltc.ac.lk/mod/assign/view.php?id=42'}],false,true);
-  assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'6ec2141a2c7a835207d170b54c5ef0b9871ad1d82e2b1335acb76485b62b4e1a');
+  for(const t of ['#073D58','#D6B36B','cid:sltcLogo','DEADLINE / EVENT UPDATED','Sample &amp; &lt;assignment&gt;','Shared course notice','https://lms.sltc.ac.lk/mod/assign/view.php?id=42','max-width:600px','Open in LMS'])assert(html.includes(t),t);
+  assert(!html.includes('<assignment>'));
 });
 check('First poll preserves the original silent baseline',()=>{state.ics=calendar(event('one','Old event'));ctx.checkLms();assert.equal(props.LMS_INITIALIZED,'yes');assert.equal(state.mail.length,0);assert(!state.held);});
 check('Legacy EVT keys and fingerprints remain byte-compatible',()=>{const expected=ctx.hashText(JSON.stringify(['Old event','20261029T100000Z','20261029T110000Z']));assert.equal(props['EVT_'+ctx.hashText('one')],expected);});
@@ -59,7 +60,7 @@ check('Owner failure plus a later new event does not repeat older subscriber ale
   assert(!nextStudent.body.includes('First event'));assert(nextStudent.body.includes('Second event'));
 });
 check('Large changes are split into bounded styled digests',()=>{
-  const f=fixture();f.props.LMS_INITIALIZED='yes';f.state.ics=calendar(...Array.from({length:20},(_,i)=>event('large'+i,'Assignment '+i)));
+  const f=fixture();f.props.LMS_INITIALIZED='yes';f.state.ics=calendar(...Array.from({length:80},(_,i)=>event('large'+i,'Assignment '+i)));
   f.ctx.checkLms();assert(f.sheets.AlertQueue.data.length>2);assert(f.state.mail.length>=4);
   for(const row of f.sheets.AlertQueue.data.slice(1))assert(row[4].length<=45000);
 });

@@ -55,378 +55,68 @@ function getCampusLogo() {
   } catch(_) {return null;}
 }
 
-// Original navy/gold template, event cards, dimensions, copy and inline logo.
+// Premium dark navy/gold alert template (v3). Inline styles only for email clients.
 function buildEmailHtml(events, preview, hasLogo) {
-
+  const NAVY='#073D58', GOLD='#D6B36B';
   const logoHtml = hasLogo
-    ? `<img src="cid:sltcLogo"
-         width="76" height="76"
-         alt="SLTC Campus Logo"
-         style="display:block;width:76px;height:76px;
-         border-radius:50%;border:2px solid #DCC389;">`
-    : `<div style="font-size:24px;font-weight:bold;
-         color:#DCC389;">SLTC</div>`;
-
+    ? `<img src="cid:sltcLogo" width="64" height="64" alt="SLTC Campus Logo" style="display:block;width:64px;height:64px;border-radius:50%;border:2px solid ${GOLD};box-shadow:0 0 0 6px rgba(214,179,107,.12);">`
+    : `<div style="width:64px;height:64px;line-height:64px;border-radius:50%;border:2px solid ${GOLD};text-align:center;font-size:16px;font-weight:bold;color:${GOLD};">SLTC</div>`;
+  const count = events.length;
+  const heading = preview ? 'Your alerts, redesigned.' : (count === 1 ? 'Something new on your LMS.' : count + ' updates on your LMS.');
+  const intro = preview
+    ? 'This is a design preview. Real alerts arrive in exactly this format when the shared calendar changes.'
+    : 'The shared SLTC LMS calendar just changed. Here is what you need to know.';
   const eventCards = events.map(event => {
-
-    const updated = event.status === "UPDATED";
-
-    const badgeText = updated
-      ? "DEADLINE / EVENT UPDATED"
-      : preview ? "SAMPLE EVENT" : "NEW EVENT";
-
-    const badgeBackground = updated
-      ? "#FFF1D6"
-      : "#E7F6ED";
-
-    const badgeColor = updated
-      ? "#976000"
-      : "#187344";
-
+    const updated = event.status === 'UPDATED';
+    const badgeText = updated ? 'DEADLINE / EVENT UPDATED' : preview ? 'SAMPLE EVENT' : 'NEW EVENT';
+    const accent = updated ? '#F2B84B' : '#4FD1A1';
+    const badgeBg = updated ? 'rgba(242,184,75,.14)' : 'rgba(79,209,161,.14)';
     const details = event.description
-      ? `<tr><td style="padding-top:15px;">
-           <div style="font-size:12px;color:#7A889A;
-                       margin-bottom:5px;">
-             EVENT DETAILS
-           </div>
-           <div style="font-size:13px;color:#41536A;
-                       line-height:21px;">
-             ${escapeHtml(event.description)}
-           </div>
-         </td></tr>`
-      : "";
-
-    return `
-      <tr>
-        <td style="padding:0 26px 16px;">
-
-          <table role="presentation" width="100%"
-            cellspacing="0" cellpadding="0"
-            style="background:#FFFFFF;
-                   border:1px solid #E2E8F0;
-                   border-radius:14px;
-                   border-collapse:separate;">
-
-            <tr>
-              <td style="padding:24px;">
-
-                <table role="presentation" width="100%"
-                  cellspacing="0" cellpadding="0">
-
-                  <tr>
-                    <td>
-                      <span style="
-                        display:inline-block;
-                        padding:7px 11px;
-                        background:${badgeBackground};
-                        color:${badgeColor};
-                        font-size:10px;
-                        font-weight:bold;
-                        letter-spacing:1px;
-                        border-radius:20px;">
-                        ${badgeText}
-                      </span>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td style="padding-top:15px;">
-                      <div style="
-                        font-size:20px;
-                        line-height:29px;
-                        font-weight:bold;
-                        color:#12344B;">
-                        ${escapeHtml(event.title)}
-                      </div>
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td style="padding-top:19px;">
-                      <div style="
-                        background:#F4F7FA;
-                        border-left:3px solid #D6B36B;
-                        border-radius:6px;
-                        padding:14px 16px;">
-
-                        <div style="
-                          font-size:11px;
-                          color:#78879B;
-                          font-weight:bold;
-                          letter-spacing:1px;">
-                          EVENT DATE / DEADLINE
-                        </div>
-
-                        <div style="
-                          font-size:15px;
-                          font-weight:bold;
-                          color:#183E57;
-                          line-height:24px;
-                          margin-top:5px;">
-                          ${escapeHtml(event.when)}
-                        </div>
-
-                      </div>
-                    </td>
-                  </tr>
-
-                  ${details}
-
-                  <tr>
-                    <td style="padding-top:23px;">
-                      <a href="${escapeHtml(event.url)}"
-                         style="
-                           display:inline-block;
-                           padding:13px 23px;
-                           background:#D6B36B;
-                           color:#12344B;
-                           font-size:13px;
-                           font-weight:bold;
-                           text-decoration:none;
-                           border-radius:8px;">
-                        Open SLTC LMS &rarr;
-                      </a>
-                    </td>
-                  </tr>
-
-                </table>
-
-              </td>
-            </tr>
-
-          </table>
-
-        </td>
-      </tr>
-    `;
-  }).join("");
-
-  const heading = preview
-    ? "Your New Email Design"
-    : "New LMS Calendar Update";
-
-  const message = preview
-    ? "This is a sample notification to preview your new email design."
-    : `We detected ${events.length} new or updated event(s) in your LMS calendar.`;
-
-  return `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width,initial-scale=1">
-</head>
-
-<body style="
-  margin:0;
-  padding:0;
-  background:#F1F4F8;
-  font-family:Arial,Helvetica,sans-serif;">
-
-<table role="presentation" width="100%"
-  cellspacing="0" cellpadding="0"
-  style="background:#F1F4F8;">
-
-  <tr>
-    <td align="center"
-        style="padding:30px 12px;">
-
-      <table role="presentation" width="600"
-        cellspacing="0" cellpadding="0"
-        style="
-          width:100%;
-          max-width:600px;
-          background:#FFFFFF;
-          border-radius:16px;
-          border-collapse:separate;
-          overflow:hidden;">
-
-        <!-- NAVY HEADER -->
-
-        <tr>
-          <td style="
-            background:#073D58;
-            padding:30px 28px;">
-
-            <table role="presentation" width="100%"
-              cellspacing="0" cellpadding="0">
-
-              <tr>
-                <td width="94"
-                    style="vertical-align:middle;">
-                  ${logoHtml}
-                </td>
-
-                <td style="vertical-align:middle;">
-
-                  <div style="
-                    color:#E4C17B;
-                    font-size:11px;
-                    letter-spacing:2px;
-                    font-weight:bold;">
-                    SRI LANKA TECHNOLOGY CAMPUS
-                  </div>
-
-                  <div style="
-                    color:#FFFFFF;
-                    font-size:25px;
-                    font-weight:bold;
-                    margin-top:7px;">
-                    SLTC LMS
-                  </div>
-
-                  <div style="
-                    color:#B9CBD8;
-                    font-size:12px;
-                    margin-top:5px;">
-                    Academic Notification Monitor
-                  </div>
-
-                </td>
-              </tr>
-
-            </table>
-
-          </td>
-        </tr>
-
-        <!-- GOLD STRIPE -->
-
-        <tr>
-          <td style="
-            height:5px;
-            background:#D6B36B;
-            font-size:1px;
-            line-height:5px;">
-            &nbsp;
-          </td>
-        </tr>
-
-        <!-- INTRODUCTION -->
-
-        <tr>
-          <td style="padding:32px 28px 25px;">
-
-            <div style="
-              color:#D3A44C;
-              font-size:11px;
-              font-weight:bold;
-              letter-spacing:2px;">
-              ACADEMIC CALENDAR ALERT
-            </div>
-
-            <div style="
-              color:#12344B;
-              font-size:27px;
-              line-height:35px;
-              font-weight:bold;
-              margin-top:10px;">
-              ${heading}
-            </div>
-
-            <p style="
-              color:#617187;
-              font-size:14px;
-              line-height:23px;
-              margin:13px 0 0;">
-              ${message}
-            </p>
-
-          </td>
-        </tr>
-
-        <!-- EVENT CARDS -->
-
-        ${eventCards}
-
-        <!-- AUTOMATION INFORMATION -->
-
-        <tr>
-          <td style="padding:9px 28px 26px;">
-
-            <table role="presentation" width="100%"
-              cellspacing="0" cellpadding="0"
-              style="
-                background:#EEF4F8;
-                border-radius:9px;">
-
-              <tr>
-                <td style="
-                  padding:17px 19px;
-                  color:#42617A;
-                  font-size:12px;
-                  line-height:20px;">
-
-                  <strong>Automatic LMS Monitoring</strong>
-                  <br>
-                  Calendar checked approximately every
-                  15 minutes, including when your
-                  computer is switched off.
-
-                </td>
-              </tr>
-
-            </table>
-
-          </td>
-        </tr>
-
-        <!-- FOOTER -->
-
-        <tr>
-          <td align="center"
-              style="
-                background:#F7F9FC;
-                padding:25px 22px;
-                border-top:1px solid #E6EDF3;">
-
-            <div style="
-              font-size:13px;
-              font-weight:bold;
-              color:#153F5D;">
-              SLTC LMS Alert Monitor
-            </div>
-
-            <div style="
-              margin-top:8px;
-              color:#8491A2;
-              font-size:11px;
-              line-height:18px;">
-              A personal automated calendar notification.
-              <br>
-              Not an official university announcement.
-              <br>
-              Always verify details on the SLTC LMS.
-            </div>
-
-            <div style="margin-top:15px;">
-              <a href="${LMS_HOME}"
-                 style="
-                   color:#A37B30;
-                   font-size:12px;
-                   font-weight:bold;
-                   text-decoration:none;">
-                Visit SLTC LMS
-              </a>
-            </div>
-
-            <div style="
-              margin-top:17px;
-              color:#A0AAB7;
-              font-size:10px;">
-              Designed for personal academic tracking
-            </div>
-
-          </td>
-        </tr>
-
-      </table>
-
-    </td>
-  </tr>
-
-</table>
+      ? `<tr><td style="padding:16px 0 0;font-size:13px;line-height:21px;color:#AFC0CC;">${escapeHtml(event.description)}</td></tr>` : '';
+    return `<tr><td style="padding:0 28px 16px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:separate;background:#111A22;border:1px solid #22313D;border-left:4px solid ${accent};border-radius:14px;">
+<tr><td style="padding:22px 22px 20px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+<tr><td><span style="display:inline-block;padding:6px 11px;border-radius:20px;background:${badgeBg};color:${accent};font-size:10px;font-weight:bold;letter-spacing:1.2px;">&#9679;&nbsp; ${badgeText}</span></td></tr>
+<tr><td style="padding:14px 0 0;font-size:19px;line-height:26px;font-weight:bold;color:#F3F7FA;">${escapeHtml(event.title)}</td></tr>
+<tr><td style="padding:14px 0 0;">
+<table role="presentation" cellspacing="0" cellpadding="0" style="background:#0B1218;border:1px solid #1E2C37;border-radius:10px;"><tr>
+<td style="padding:11px 14px;font-size:18px;line-height:18px;">&#128197;</td>
+<td style="padding:11px 16px 11px 0;"><div style="font-size:10px;letter-spacing:1px;color:#7F93A3;">DUE / SCHEDULED</div><div style="font-size:13px;font-weight:bold;color:${GOLD};padding-top:3px;">${escapeHtml(event.when)}</div></td>
+</tr></table></td></tr>
+${details}
+<tr><td style="padding:18px 0 0;"><a href="${escapeHtml(event.url)}" style="display:inline-block;background:${GOLD};color:${NAVY};font-size:13px;font-weight:bold;text-decoration:none;padding:12px 20px;border-radius:9px;">Open in LMS &rarr;</a></td></tr>
+</table></td></tr></table></td></tr>`;
+  }).join('');
+  return `<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light"><title>SLTC LMS Alert</title></head>
+<body style="margin:0;padding:0;background:#05080B;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(count+' LMS calendar '+(count===1?'update':'updates')+': '+events.map(e=>e.title).join(' · ').slice(0,140))}</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#05080B" style="background:#05080B;font-family:'Segoe UI',Helvetica,Arial,sans-serif;">
+<tr><td align="center" style="padding:28px 12px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#0B1117;border:1px solid #1C2832;border-radius:20px;overflow:hidden;">
+<tr><td style="height:4px;line-height:4px;font-size:0;background:${GOLD};background-image:linear-gradient(90deg,${NAVY},#2A8CBF,${GOLD});">&nbsp;</td></tr>
+<tr><td style="padding:30px 28px 26px;background:${NAVY};background-image:radial-gradient(circle at 85% 0%,rgba(214,179,107,.28),transparent 55%),linear-gradient(160deg,${NAVY},#041E2C);">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>
+<td width="76" valign="middle">${logoHtml}</td>
+<td valign="middle" style="padding-left:14px;"><div style="font-size:11px;letter-spacing:2.4px;color:${GOLD};font-weight:bold;">SLTC LMS ALERTS</div><div style="font-size:13px;color:#B9CFDC;padding-top:4px;">Sri Lanka Technology Campus</div></td>
+<td align="right" valign="middle"><span style="display:inline-block;padding:6px 10px;border:1px solid rgba(214,179,107,.45);border-radius:20px;color:${GOLD};font-size:10px;font-weight:bold;letter-spacing:1px;">${preview ? 'PREVIEW' : 'LIVE'}</span></td>
+</tr></table>
+<div style="font-size:28px;line-height:34px;font-weight:bold;color:#FFFFFF;padding-top:26px;letter-spacing:-.5px;">${heading}</div>
+<div style="font-size:14px;line-height:22px;color:#C9D9E3;padding-top:10px;">${intro}</div>
+</td></tr>
+<tr><td style="height:24px;line-height:24px;font-size:0;">&nbsp;</td></tr>
+${eventCards}
+<tr><td style="padding:6px 28px 26px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0F171E;border:1px dashed #263642;border-radius:12px;"><tr>
+<td style="padding:15px 18px;font-size:12px;line-height:19px;color:#8EA3B2;"><strong style="color:#D7E3EA;">&#9201; Automatic monitoring</strong><br>The shared calendar is checked about every 15 minutes, day and night.</td>
+</tr></table></td></tr>
+<tr><td align="center" style="padding:24px 22px 28px;border-top:1px solid #1C2832;">
+<div style="font-size:13px;font-weight:bold;color:${GOLD};letter-spacing:.5px;">SLTC LMS Alert Monitor</div>
+<div style="padding-top:8px;font-size:11px;line-height:18px;color:#6F8494;">Unofficial student community notification &middot; not a university announcement.<br>Always verify details on the SLTC LMS.</div>
+<div style="padding-top:14px;"><a href="${LMS_HOME}" style="color:#8CC6E4;font-size:12px;font-weight:bold;text-decoration:none;">Visit SLTC LMS &rarr;</a></div>
+</td></tr>
+</table></td></tr></table>
 </body>
 </html>`;
 }
