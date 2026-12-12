@@ -3,7 +3,7 @@ const SA_HEADERS_ = ['id','email','status','verifyHash','verifyExpires','created
 const SA_CONSENT_ = 'shared-monitor-2026-10-v1';
 const SA_PAGES_URL_ = 'https://cit-24-01-0476-maker.github.io/SLTC-LMS-Email-Alert-System/';
 const SA_PAGES_ORIGIN_ = 'https://cit-24-01-0476-maker.github.io';
-const SA_ALLOWED_ORIGINS_ = [SA_PAGES_ORIGIN_, 'https://sltc-lms-email-alert-system.vercel.app'];
+const SA_ALLOWED_ORIGINS_ = [SA_PAGES_ORIGIN_, 'https://sltc-lms-email-alert-system.vercel.app', 'https://lms.alert.oshadha.men'];
 
 function doGet(e) {
   const p = (e && e.parameter) || {};

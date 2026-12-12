@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const BACKEND='https://script.google.com/macros/s/AKfycbyHdJ5Fb83oRDvZsI4301CM9ei-8Rc6oF3roke3k3UP3MXzf5pe4ImLbjjKQwSISA5WXg/exec';
-  const SITE_ORIGINS=['https://cit-24-01-0476-maker.github.io','https://sltc-lms-email-alert-system.vercel.app'];
+  const SITE_ORIGINS=['https://cit-24-01-0476-maker.github.io','https://sltc-lms-email-alert-system.vercel.app','https://lms.alert.oshadha.men'];
   const $=id=>document.getElementById(id);
   const params=new URLSearchParams(location.hash ? location.hash.slice(1) : location.search);
   const action=/^(confirm|unsubscribe)$/.test(params.get('action')||'') ? params.get('action') : '';
