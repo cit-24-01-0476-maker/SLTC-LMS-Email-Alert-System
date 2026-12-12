@@ -2,19 +2,19 @@
 (() => {
   'use strict';
   const BACKEND='https://script.google.com/macros/s/AKfycbyZaJHwT6kUOyJO0_e7n5_UDY5yw85-0HlzoO7duriqKBAbkc3HMRQCOmqhOHnPIN0h/exec';
-  const ORIGIN='https://cit-24-01-0476-maker.github.io';
+  const ORIGINS=['https://cit-24-01-0476-maker.github.io','https://sltc-lms-email-alert-system.vercel.app'];
   const uuid=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=[...b].map(n=>n.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);};
   const validOrigin=value=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.port&&(u.hostname==='script.google.com'||u.hostname.endsWith('.googleusercontent.com'));}catch{return false;}};
   class SLTCConnection {
     constructor(options={}){this.options=options;this.pending=new Map();this.peer=null;this.origin='';this.channel='';this.frame=null;this.timer=null;
       window.addEventListener('message',event=>this.receive(event));}
     connect(){
-      if(location.origin!==ORIGIN){this.options.onError?.();return;}
+      if(!ORIGINS.includes(location.origin)){this.options.onError?.();return;}
       clearTimeout(this.timer);for(const item of this.pending.values()){clearTimeout(item.timer);item.reject(new Error('Connection restarted'));}this.pending.clear();
       this.peer=null;this.origin='';this.channel=[...crypto.getRandomValues(new Uint8Array(32))].map(n=>n.toString(16).padStart(2,'0')).join('');
       if(this.frame)this.frame.remove();const frame=document.createElement('iframe');this.frame=frame;frame.hidden=true;
       frame.title='Secure university alerts connection';frame.setAttribute('credentialless','');frame.referrerPolicy='no-referrer';
-      frame.src=BACKEND+'?mode=bridge&channel='+this.channel+'&parentOrigin='+encodeURIComponent(ORIGIN);document.body.appendChild(frame);
+      frame.src=BACKEND+'?mode=bridge&channel='+this.channel+'&parentOrigin='+encodeURIComponent(location.origin);document.body.appendChild(frame);
       this.timer=setTimeout(()=>{this.peer=null;this.options.onError?.();},25000);
     }
     receive(event){

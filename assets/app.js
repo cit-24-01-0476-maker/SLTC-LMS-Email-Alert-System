@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const BACKEND='https://script.google.com/macros/s/AKfycbyZaJHwT6kUOyJO0_e7n5_UDY5yw85-0HlzoO7duriqKBAbkc3HMRQCOmqhOHnPIN0h/exec';
-  const SITE_ORIGIN='https://cit-24-01-0476-maker.github.io';
+  const SITE_ORIGINS=['https://cit-24-01-0476-maker.github.io','https://sltc-lms-email-alert-system.vercel.app'];
   const $=id=>document.getElementById(id);
   const params=new URLSearchParams(location.hash ? location.hash.slice(1) : location.search);
   const action=/^(confirm|unsubscribe)$/.test(params.get('action')||'') ? params.get('action') : '';
@@ -63,6 +63,6 @@
   };
   $('retryConnection').onclick=connect;$('directSignup').href=BACKEND;
   controls();
-  if(location.origin!==SITE_ORIGIN){status('Open the published website to use email signup.');$('connectionHelp').hidden=false;$('retryConnection').hidden=true;}
+  if(!SITE_ORIGINS.includes(location.origin)){status('Open the published website to use email signup.');$('connectionHelp').hidden=false;$('retryConnection').hidden=true;}
   else connect();
 })();

@@ -3,6 +3,7 @@ const SA_HEADERS_ = ['id','email','status','verifyHash','verifyExpires','created
 const SA_CONSENT_ = 'shared-monitor-2026-10-v1';
 const SA_PAGES_URL_ = 'https://cit-24-01-0476-maker.github.io/SLTC-LMS-Email-Alert-System/';
 const SA_PAGES_ORIGIN_ = 'https://cit-24-01-0476-maker.github.io';
+const SA_ALLOWED_ORIGINS_ = [SA_PAGES_ORIGIN_, 'https://sltc-lms-email-alert-system.vercel.app'];
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
@@ -111,10 +112,10 @@ function saProps_(){return PropertiesService.getScriptProperties();}
 // Cross-origin transport for the GitHub-hosted UI. Only public student actions
 // are exposed, with exact parent-origin and per-page channel checks in Bridge.
 function saBridge_(p){
-  if(p.parentOrigin!==SA_PAGES_ORIGIN_ || !/^[a-f0-9]{64}$/.test(p.channel||''))
+  if(SA_ALLOWED_ORIGINS_.indexOf(p.parentOrigin)<0 || !/^[a-f0-9]{64}$/.test(p.channel||''))
     return HtmlService.createHtmlOutput('Invalid signup connection.');
   const t=HtmlService.createTemplateFromFile('Bridge');
-  const boot={parentOrigin:SA_PAGES_ORIGIN_,channel:p.channel,challenge:saChallenge_(),
+  const boot={parentOrigin:p.parentOrigin,channel:p.channel,challenge:saChallenge_(),
     siteKey:saProps_().getProperty('TURNSTILE_SITE_KEY')||'',
     contact:saProps_().getProperty('CONTACT_EMAIL')||'Reply to a confirmation email to contact the organiser.',
     enabled:saProps_().getProperty('SIGNUPS_ENABLED')==='true'};
